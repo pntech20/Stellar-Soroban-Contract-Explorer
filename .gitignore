@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment files — never commit secrets
+.env
+backend/.env
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# ─── Drips / GitHub issue management ───────────────────────────────────────────
+# Scripts for creating, syncing, or managing GitHub issues locally
+scripts/
+issues/
+.github/
+*.issues.json
+issue-*.json
+create-issues.*
+sync-issues.*

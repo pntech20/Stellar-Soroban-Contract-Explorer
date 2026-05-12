@@ -1,14 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Address, xdr } from '@stellar/stellar-sdk';
 import { SorobanService } from '../soroban/soroban.service';
-import { ContractStateEntry } from '@soroban-explorer/shared';
+import { ContractStateEntry } from '../types';
 
 @Injectable()
 export class StateService {
   constructor(private readonly soroban: SorobanService) {}
 
   async getContractState(contractId: string): Promise<ContractStateEntry[]> {
-    // Fetch the contract instance entry which contains all persistent storage keys
     const instanceKey = xdr.LedgerKey.contractData(
       new xdr.LedgerKeyContractData({
         contract: new Address(contractId).toScAddress(),
@@ -23,12 +22,8 @@ export class StateService {
     const results: ContractStateEntry[] = [];
 
     for (const entry of entries) {
-      const ledgerEntry = xdr.LedgerEntryData.fromXDR(entry.xdr, 'base64');
-      const contractData = ledgerEntry.contractData();
-      const durabilityXdr = contractData.durability();
-
-      const durability = this.mapDurability(durabilityXdr);
-      const key = this.soroban.decodeScVal(contractData.key());
+      const contractData = entry.val.contractData();
+      const durability = this.mapDurability(contractData.durability());
       const val = contractData.val();
 
       // Instance storage holds a map of key/value pairs inside the instance
@@ -39,15 +34,15 @@ export class StateService {
             key: String(this.soroban.decodeScVal(mapEntry.key())),
             value: this.soroban.decodeScVal(mapEntry.val()),
             durability: 'instance',
-            lastModifiedLedger: entry.lastModifiedLedgerSeq,
+            lastModifiedLedger: entry.lastModifiedLedgerSeq ?? 0,
           });
         }
       } else {
         results.push({
-          key: String(key),
+          key: String(this.soroban.decodeScVal(contractData.key())),
           value: this.soroban.decodeScVal(val),
           durability,
-          lastModifiedLedger: entry.lastModifiedLedgerSeq,
+          lastModifiedLedger: entry.lastModifiedLedgerSeq ?? 0,
         });
       }
     }

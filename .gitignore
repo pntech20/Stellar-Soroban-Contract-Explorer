@@ -24,11 +24,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# ─── Drips / GitHub issue management ───────────────────────────────────────────
-# Scripts for creating, syncing, or managing GitHub issues locally
+# ─── Issue management scripts (local tooling only) ─────────────────────────────
 scripts/
 issues/
-.github/
 *.issues.json
 issue-*.json
 create-issues.*

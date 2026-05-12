@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { SorobanService } from '../soroban/soroban.service';
-import { ContractInfo, DecodedInvocation } from '@soroban-explorer/shared';
+import { ContractInfo, DecodedInvocation } from '../types';
 
 @Injectable()
 export class ContractsService {

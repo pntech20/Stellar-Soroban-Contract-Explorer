@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { xdr } from '@stellar/stellar-sdk';
 import { SorobanService } from '../soroban/soroban.service';
-import { ContractEvent } from '@soroban-explorer/shared';
+import { ContractEvent } from '../types';
 
 @Injectable()
 export class EventsService {
@@ -12,12 +11,12 @@ export class EventsService {
 
     return raw.map((ev) => ({
       id: ev.id,
-      contractId: ev.contractId,
-      topics: ev.topic.map((t) => this.soroban.decodeScVal(xdr.ScVal.fromXDR(t.toXDR()))),
-      data: this.soroban.decodeScVal(xdr.ScVal.fromXDR(ev.value.toXDR())),
+      contractId: String(ev.contractId ?? contractId),
+      topics: ev.topic.map((t) => this.soroban.decodeScVal(t)),
+      data: this.soroban.decodeScVal(ev.value),
       ledger: ev.ledger,
       timestamp: ev.ledgerClosedAt,
       txHash: ev.txHash,
-    })) as ContractEvent[];
+    }));
   }
 }

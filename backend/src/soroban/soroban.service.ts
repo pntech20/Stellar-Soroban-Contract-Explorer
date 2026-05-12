@@ -23,7 +23,7 @@ export class SorobanService {
     const { entries } = await this.rpc.getLedgerEntries(key);
     if (!entries.length) throw new NotFoundException(`Contract ${contractId} not found`);
 
-    const data = xdr.LedgerEntryData.fromXDR(entries[0].xdr, 'base64').contractData();
+    const data = entries[0].val.contractData();
     const instance = data.val().instance();
     return instance.executable().wasmHash().toString('hex');
   }

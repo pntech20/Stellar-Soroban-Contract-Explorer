@@ -17,10 +17,11 @@ Stellar's existing block explorers don't decode Soroban contract data well. Deve
 
 ```
 .
-├── frontend/        # React + Vite + TypeScript UI
 ├── backend/         # NestJS API — fetches and decodes Soroban data via Stellar RPC
-└── shared/          # Shared TypeScript types used by both packages
+└── shared/          # Shared TypeScript types
 ```
+
+> The frontend lives in a separate repository: [Stellar-Soroban-Contract-Explorer-Frontend](https://github.com/Sunday-Explorer/Stellar-Soroban-Contract-Explorer-Frontend)
 
 ## Getting Started
 
@@ -48,7 +49,6 @@ cp backend/.env.example backend/.env
 npm run dev
 ```
 
-Frontend: http://localhost:3000  
 Backend API: http://localhost:3001/api
 
 ## API Reference
@@ -72,7 +72,6 @@ Pick an open issue, comment to claim it, then open a PR against `main`. See [CON
 
 ## Tech Stack
 
-- **Frontend**: React 18, Vite, TypeScript, React Router
 - **Backend**: NestJS, TypeScript
 - **Blockchain**: `@stellar/stellar-sdk` — Soroban RPC, XDR decoding
 

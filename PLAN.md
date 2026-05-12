@@ -48,19 +48,17 @@ File: `backend/src/contracts/contracts.service.ts`
 
 ---
 
-## Phase 2 — Frontend Wiring
+## Phase 2 — Frontend
 
-Pages are scaffolded. Once each API endpoint returns real data, wire it up:
+> The frontend lives in a separate repository: [Stellar-Soroban-Contract-Explorer-Frontend](https://github.com/Sunday-Explorer/Stellar-Soroban-Contract-Explorer-Frontend)
+
+Once each API endpoint returns real data, the frontend wires up:
 
 - [ ] `ContractSearch` — validate contract ID format before navigating
 - [ ] `ContractDetail` — display wasm hash, creation ledger, invocations table
 - [ ] `EventLog` — decoded topics + data, paginate by ledger range
 - [ ] `StateViewer` — decoded key/value table, grouped by durability
-
-### 2.1 Error and loading states
-
-- [ ] Loading skeleton for each page
-- [ ] Friendly error messages (invalid contract ID, RPC timeout, no data found)
+- [ ] Loading skeletons and friendly error messages per page
 
 ---
 

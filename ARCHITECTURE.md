@@ -6,24 +6,25 @@ A read-only web application. It has no smart contracts of its own — it reads p
 
 ```
 Browser
-  └── React frontend (port 3000)
-        └── /api proxy
+  └── React frontend (separate repo)
+        └── /api calls
               └── NestJS backend (port 3001)
                     └── Stellar Soroban RPC
 ```
 
 ---
 
-## Monorepo Structure
+## Repository Structure
+
+This repo contains the backend API and shared types.
 
 ```
 .
-├── frontend/        # React + Vite + TypeScript
 ├── backend/         # NestJS REST API
-└── shared/          # TypeScript types shared between frontend and backend
+└── shared/          # TypeScript types shared with the frontend
 ```
 
-The `shared` package enforces the API contract at compile time — if the backend changes a response shape, the frontend will fail to build.
+The frontend lives in a separate repository: [Stellar-Soroban-Contract-Explorer-Frontend](https://github.com/Sunday-Explorer/Stellar-Soroban-Contract-Explorer-Frontend)
 
 ---
 
@@ -92,34 +93,6 @@ This applies to:
 
 ---
 
-## Frontend
-
-### Responsibility
-
-Provide a clean UI for searching contracts and browsing decoded data.
-
-### Page Layout
-
-```
-/                              → ContractSearch   (search form)
-/contract/:contractId          → ContractDetail   (info + invocations)
-/contract/:contractId/events   → EventLog         (decoded event list)
-/contract/:contractId/state    → StateViewer      (decoded state table)
-```
-
-### Data Flow
-
-```
-Page component
-  └── useEffect → api.ts fetch → /api/...
-        └── JSON response (typed via shared/)
-              └── setState → render table/list
-```
-
-All API calls go through `frontend/src/lib/api.ts` — a thin typed wrapper around `fetch`. No external HTTP client library needed.
-
----
-
 ## Shared Types
 
 ```typescript
@@ -129,7 +102,7 @@ ContractEvent        // id, contractId, topics[], data, ledger, timestamp, txHas
 ContractStateEntry   // key, value, durability, lastModifiedLedger
 ```
 
-These are the only types that cross the frontend/backend boundary.
+These are the types that cross the frontend/backend boundary. The frontend repo copies these from `shared/` or references them directly.
 
 ---
 
@@ -167,3 +140,5 @@ No database. No auth. No write operations. The app is stateless — every reques
 **Horizon for invocations** — Stellar RPC's `getTransactions` requires knowing ledger ranges. Horizon's `/operations` endpoint is indexed by contract ID, making it the practical choice for the MVP.
 
 **Shared types package** — prevents the frontend and backend from drifting out of sync silently. A breaking API change is a compile error, not a runtime bug.
+
+**Separate frontend repo** — the UI and API can evolve independently. Contributors can work on just the frontend without cloning the backend.

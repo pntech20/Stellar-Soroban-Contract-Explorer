@@ -1,10 +1,10 @@
 {
   "name": "stellar-soroban-contract-explorer",
   "private": true,
-  "workspaces": ["frontend", "backend", "shared"],
+  "workspaces": ["backend", "shared"],
   "scripts": {
-    "dev": "concurrently \"npm run dev --workspace=backend\" \"npm run dev --workspace=frontend\"",
-    "build": "npm run build --workspace=shared && npm run build --workspace=backend && npm run build --workspace=frontend",
+    "dev": "npm run dev --workspace=backend",
+    "build": "npm run build --workspace=shared && npm run build --workspace=backend",
     "lint": "npm run lint --workspaces"
   },
   "devDependencies": {

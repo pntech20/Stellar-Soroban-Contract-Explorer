@@ -12,6 +12,11 @@ export class SorobanService {
   }
 
   async getContractWasmHash(contractId: string): Promise<string> {
+    const info = await this.getContractInstanceInfo(contractId);
+    return info.wasmHash;
+  }
+
+  async getContractInstanceInfo(contractId: string): Promise<{ wasmHash: string; ledger: number }> {
     const key = xdr.LedgerKey.contractData(
       new xdr.LedgerKeyContractData({
         contract: new Address(contractId).toScAddress(),
@@ -23,9 +28,19 @@ export class SorobanService {
     const { entries } = await this.rpc.getLedgerEntries(key);
     if (!entries.length) throw new NotFoundException(`Contract ${contractId} not found`);
 
-    const data = entries[0].val.contractData();
+    const entry = entries[0];
+    const data = entry.val.contractData();
     const instance = data.val().instance();
-    return instance.executable().wasmHash().toString('hex');
+    const ledger = entry.lastModifiedLedgerSeq;
+
+    if (ledger === undefined) {
+      throw new NotFoundException(`Ledger metadata for ${contractId} not found`);
+    }
+
+    return {
+      wasmHash: instance.executable().wasmHash().toString('hex'),
+      ledger,
+    };
   }
 
   async getEvents(contractId: string, startLedger: number) {

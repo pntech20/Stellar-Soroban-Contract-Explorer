@@ -168,9 +168,10 @@ The Stellar RPC `getEvents` endpoint accepts a `startLedger` and optional `curso
 
 **`getContractInfo`** (in progress — [issue #1](https://github.com/Sunday-Explorer/Stellar-Soroban-Contract-Explorer/issues/1))
 ```
-1. Call getContractWasmHash(contractId)
-2. Extract lastModifiedLedgerSeq from the ledger entry as creation ledger
-3. Return ContractInfo
+1. Call getContractInstanceInfo(contractId)
+2. Extract wasmHash and lastModifiedLedgerSeq from the contract instance entry
+3. Fetch the ledger close timestamp from Horizon
+4. Return ContractInfo
 ```
 
 **`getInvocations`** (in progress — [issue #2](https://github.com/Sunday-Explorer/Stellar-Soroban-Contract-Explorer/issues/2))

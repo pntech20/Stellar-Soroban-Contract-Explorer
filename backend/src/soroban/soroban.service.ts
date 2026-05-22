@@ -1,7 +1,22 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { SorobanRpc, xdr, Address, scValToNative } from '@stellar/stellar-sdk';
+import type { EventQuery } from '../events/events.service';
 
 const RPC_URL = process.env.SOROBAN_RPC_URL ?? 'https://soroban-testnet.stellar.org';
+
+interface SorobanEventResponse {
+  events: Array<{
+    id: string;
+    contractId?: string;
+    topic: xdr.ScVal[];
+    value: xdr.ScVal;
+    ledger: number;
+    ledgerClosedAt: string;
+    txHash: string;
+    pagingToken?: string;
+  }>;
+  latestLedger?: number;
+}
 
 @Injectable()
 export class SorobanService {
@@ -28,12 +43,21 @@ export class SorobanService {
     return instance.executable().wasmHash().toString('hex');
   }
 
-  async getEvents(contractId: string, startLedger: number) {
-    const response = await this.rpc.getEvents({
-      startLedger,
+  async getEvents(contractId: string, query: EventQuery) {
+    const response = (await this.rpc.getEvents({
+      startLedger: query.startLedger,
+      limit: query.limit,
+      cursor: query.cursor,
       filters: [{ type: 'contract', contractIds: [contractId] }],
-    });
-    return response.events;
+    })) as SorobanEventResponse;
+
+    return {
+      events: response.events,
+      nextCursor:
+        response.events.length === query.limit
+          ? response.events[response.events.length - 1]?.pagingToken
+          : undefined,
+    };
   }
 
   async getLedgerEntries(...keys: xdr.LedgerKey[]) {

@@ -24,6 +24,11 @@ export interface ContractEvent {
   txHash: string;
 }
 
+export interface ContractEventPage {
+  events: ContractEvent[];
+  nextCursor?: string;
+}
+
 export interface ContractStateEntry {
   key: string;
   value: unknown;

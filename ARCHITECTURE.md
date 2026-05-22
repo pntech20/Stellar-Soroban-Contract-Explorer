@@ -151,14 +151,14 @@ Persistent and temporary `CONTRACT_DATA` entries are separate ledger entries key
 `backend/src/events/events.service.ts`
 
 ```
-1. Call SorobanService.getEvents(contractId, startLedger)
+1. Call SorobanService.getEvents(contractId, { startLedger, limit, cursor })
 2. For each raw event:
    - topics: ev.topic.map(t => decodeScVal(t))
    - data:   decodeScVal(ev.value)
-3. Return ContractEvent[]
+3. Return `{ events, nextCursor }`
 ```
 
-The Stellar RPC `getEvents` endpoint accepts a `startLedger` and optional `cursor` for pagination. Pagination support is tracked in [issue #4](https://github.com/Sunday-Explorer/Stellar-Soroban-Contract-Explorer/issues/4).
+The events endpoint exposes Stellar RPC pagination through optional `limit` and `cursor` query parameters. `startLedger` remains supported for the initial page.
 
 ---
 
